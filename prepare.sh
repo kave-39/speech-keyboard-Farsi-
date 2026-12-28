@@ -12,10 +12,9 @@ mkdir -p app/src/main/assets
 for f in fa.tzf silero_vad.onnx tinypar.tpar; do
   gzip -dc "tinyasr/models/$f.gz" > "app/src/main/assets/$f"
 done
-rustup target add aarch64-linux-android armv7-linux-androideabi
-for t in aarch64-linux-android armv7-linux-androideabi; do
-  cargo build --manifest-path tinyasr/Cargo.toml --release --features c-api --lib --target "$t"
-done
+rustup target add aarch64-linux-android
+# 64-bit only: tinyasr does not compile for armv7.
+cargo build --manifest-path tinyasr/Cargo.toml --release --features c-api --lib --target aarch64-linux-android
 # The Gradle wrapper is generated here (in an empty project) when it is not committed.
 if [ ! -f gradlew ]; then
   d="$(mktemp -d)"; touch "$d/settings.gradle"
