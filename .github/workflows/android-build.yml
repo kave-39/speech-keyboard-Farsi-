@@ -1,0 +1,13 @@
+name: Build APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  apk:
+    uses: kave-39/android-build-tools/.github/workflows/android.yml@main
+    with:
+      build-type: debug
+      post-deps: ./prepare.sh
+      artifact-name: farsi-voice
+    secrets: inherit
